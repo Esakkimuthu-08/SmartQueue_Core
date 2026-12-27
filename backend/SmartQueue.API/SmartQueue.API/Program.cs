@@ -11,6 +11,7 @@ using SmartQueue.API.Repository;
 using SmartQueue.API.Repository.Interfaces;
 using SmartQueue.API.Service;
 using SmartQueue.API.Service.Interfaces;
+using SmartQueue.API.Service.SmartQueue.API.Service;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -28,6 +29,10 @@ builder.Services.AddScoped<IPasswordHasher<AppUser>,
     PasswordHasher<AppUser>>();
 builder.Services.AddScoped<IStaffRepository, StaffRepository>();
 builder.Services.AddScoped<IStaffService, StaffService>();
+builder.Services.AddScoped<ITokenService, TokenService>();
+builder.Services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IAuthRepository, AuthRepository>();
 
 
 builder.Services.AddCors(options =>

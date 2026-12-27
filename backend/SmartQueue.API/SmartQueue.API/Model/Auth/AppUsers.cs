@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using SmartQueue.API.Enum;
+using SmartQueue.API.Model.SmartQueue.API.Model.Auth;
 using System.ComponentModel.DataAnnotations;
 
 namespace SmartQueue.API.Model.Auth
@@ -21,6 +22,7 @@ namespace SmartQueue.API.Model.Auth
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
         public Staff? Staff { get; set; }
+        public ICollection<RefreshToken> RefreshTokens { get; set; }  = new List<RefreshToken>();
 
     }
 }

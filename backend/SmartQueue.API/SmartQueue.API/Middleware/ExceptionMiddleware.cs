@@ -35,7 +35,12 @@ namespace SmartQueue.API.Middleware
 
                 if (statusCode == 500)
                 {
-                    logger.LogError(ex, "Unhandled exception");
+                    if (statusCode == 500)
+                    {
+                        logger.LogError(ex,
+                            "Unhandled exception. TraceId: {TraceId}",
+                            context.TraceIdentifier);
+                    }
                 }
 
                 context.Response.Clear();

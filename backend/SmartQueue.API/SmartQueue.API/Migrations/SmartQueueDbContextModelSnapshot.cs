@@ -56,6 +56,55 @@ namespace SmartQueue.API.Migrations
                     b.ToTable("AppUsers");
                 });
 
+            modelBuilder.Entity("SmartQueue.API.Model.SmartQueue.API.Model.Auth.RefreshToken", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("ExpiresAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("RevokedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<Guid>("SessionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<DateTime?>("UsedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SessionId");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique();
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("RefreshTokens");
+                });
+
             modelBuilder.Entity("SmartQueue.API.Model.Staff", b =>
                 {
                     b.Property<int>("Id")
@@ -92,6 +141,17 @@ namespace SmartQueue.API.Migrations
                     b.ToTable("Staffs");
                 });
 
+            modelBuilder.Entity("SmartQueue.API.Model.SmartQueue.API.Model.Auth.RefreshToken", b =>
+                {
+                    b.HasOne("SmartQueue.API.Model.Auth.AppUser", "User")
+                        .WithMany("RefreshTokens")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("SmartQueue.API.Model.Staff", b =>
                 {
                     b.HasOne("SmartQueue.API.Model.Auth.AppUser", "User")
@@ -105,6 +165,8 @@ namespace SmartQueue.API.Migrations
 
             modelBuilder.Entity("SmartQueue.API.Model.Auth.AppUser", b =>
                 {
+                    b.Navigation("RefreshTokens");
+
                     b.Navigation("Staff");
                 });
 #pragma warning restore 612, 618
